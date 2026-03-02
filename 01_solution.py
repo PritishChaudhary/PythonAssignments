@@ -5,11 +5,11 @@ def atm(balance, withdrawals):
     while i<len(withdrawals):
         amount=withdrawals[i]
 
-        if balance>=amount:
+        if amount < 0 or amount == 0 or balance == 0 or balance < amount:
+            messages.append(f"Insufficient funds for requested amount: {amount}")
+        else:
             balance=balance-amount
             messages.append(f"Withdrawn: {amount}")
-        else:
-            messages.append(f"Insufficient funds for requested amount: {amount}")
 
         i=i+1
 
